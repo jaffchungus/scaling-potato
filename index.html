@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Father's Day, Daddy!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --animate-delay: 0.5s;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(315deg, #e0e6f1, #f0f2f5, #e0e6f1);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .card-container {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-container:hover .card {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 1.5rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        .card-front {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .card-back {
+            background-color: #ffffff;
+            color: #1F2937;
+            transform: rotateY(180deg);
+            justify-content: space-between;
+            background-image: url('data:image/svg+xml;utf8,<svg width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(0,0,0,0.03)"/></svg>');
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translate3d(0, 40px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        .animate-fadeInUp {
+            opacity: 0; 
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .icon-shadow {
+            filter: drop-shadow(0px 8px 12px rgba(255, 215, 0, 0.4));
+            animation: float 4s ease-in-out infinite;
+        }
+        .content-box {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .content-box:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+        .confetti {
+            position: fixed;
+            width: 8px;
+            height: 16px;
+            opacity: 0.8;
+            border-radius: 2px;
+            animation: confetti-fall linear forwards;
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1;}
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0;}
+        }
+
+        /* Intro Screen specific */
+        #intro-screen {
+            background-color: #0c0704; 
+        }
+    </style>
+</head>
+<body class="w-full h-screen">
+
+    <div id="intro-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center transition-opacity duration-1000 bg-[#0c0704] cursor-pointer" title="Click anywhere to skip">
+        <canvas id="chai-canvas" class="absolute inset-0 z-0"></canvas>
+        <div class="absolute bottom-10 z-10 text-center pointer-events-none select-none animate-pulse">
+            <p class="text-amber-200/70 font-playfair text-xl tracking-wider italic mb-1">Pouring Daddy's Special Cutting Chai...</p>
+            <p class="text-amber-400/50 text-xs tracking-widest uppercase font-semibold">Click anywhere to enjoy</p>
+        </div>
+    </div>
+
+    <div id="confetti-container" class="pointer-events-none z-40 relative"></div>
+
+    <main id="main-content" class="w-full h-full overflow-y-auto hidden opacity-0 transition-opacity duration-1000">
+        <div class="max-w-5xl mx-auto text-center px-4 py-12 md:py-20 flex flex-col min-h-screen justify-center">
+            
+            <h1 class="font-playfair text-5xl md:text-7xl font-black text-gray-800 mb-2 animate-fadeInUp" style="animation-delay: 0.1s;">Happy Father's Day!</h1>
+            <h2 class="text-2xl md:text-3xl text-rose-600 font-semibold mb-10 animate-fadeInUp font-playfair italic" style="animation-delay: 0.3s;">Sade Parivar Di Shaan</h2>
+            
+            <div class="flex flex-col md:flex-row items-stretch justify-center gap-8 w-full">
+                <!-- Left Side Content -->
+                <div class="w-full md:w-1/2 text-left space-y-6 flex flex-col">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg content-box animate-fadeInUp flex-1" style="animation-delay: 0.5s;">
+                        <h2 class="font-playfair text-3xl font-bold text-gray-800 mb-4 border-b-2 border-gray-100 pb-2">The "Official" Stats:</h2>
+                        <ul class="space-y-4 text-gray-700 text-lg">
+                            <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-rose-500 mr-3"></span><span class="font-semibold w-40">Dad Joke Quality:</span> Legendary</li>
+                            <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-rose-500 mr-3"></span><span class="font-semibold w-40">Heart Size:</span> Off the charts</li>
+                            <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-rose-500 mr-3"></span><span class="font-semibold w-40">Chai Needs:</span> Dangerously high</li>
+                            <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-rose-500 mr-3"></span><span class="font-semibold w-40">Motto:</span> Chakde Phatte!</li>
+                            <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-rose-500 mr-3"></span><span class="font-semibold w-40">Title:</span> Sardar of the House</li>
+                        </ul>
+                    </div>
+                     <div class="bg-white p-8 rounded-3xl shadow-lg content-box animate-fadeInUp" style="animation-delay: 0.6s;">
+                        <h2 class="font-playfair text-2xl font-bold text-gray-800 mb-3">Apna Sher Daddy</h2>
+                         <p class="text-gray-600 leading-relaxed text-lg">You're a titan of wisdom, a giant in kindness, and proof that the most legendary dads don't need to duck under doorways. Thanks for always being the pillar we lean on.</p>
+                    </div>
+                </div>
+
+                <!-- Right Side: 3D Birthday Card -->
+                <div class="w-full md:w-1/2 h-[500px] md:h-auto card-container animate-fadeInUp" style="animation-delay: 0.8s;">
+                    <div class="card">
+                        <!-- Card Front -->
+                        <div class="card-face card-front p-8">
+                            <div class="icon-shadow mb-6">
+                                 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="currentColor" class="text-yellow-400"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"></path></svg>
+                            </div>
+                            <h3 class="font-playfair text-4xl font-bold mb-2">For Daddy</h3>
+                            <p class="text-gray-300 font-light tracking-wide">Hover to open</p>
+                            <div class="absolute bottom-8 text-sm text-gray-400 font-medium">P.S. You're classic.</div>
+                        </div>
+                        <!-- Card Back -->
+                        <div class="card-face card-back p-8 text-left shadow-inner">
+                            <div class="w-full h-full flex flex-col relative">
+                                <div class="absolute top-0 right-0 opacity-10">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                </div>
+                                <h3 class="font-playfair text-3xl font-bold border-b-2 border-gray-200 pb-3 mb-6 text-gray-800">A Note For You:</h3>
+                                <div class="text-gray-700 text-base md:text-lg leading-relaxed flex-grow z-10">
+                                    <p class="mb-4 font-semibold">Dear Daddy,</p>
+                                    <p>Thank you for teaching me what discipline and hard work is; because of you I have seen so much improvement in Math, out of the time you had to take out of your day.</p>
+                                    <p class="mt-2">Thank you for also teaching me Physics, explaining Stocks, and helping me out with things I have questions with or are struggling with.</p>
+                                    <p class="mt-2">If I had to list all the things to thank you for, the letter would easily be taller than you!</p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-gray-100 flex justify-end z-10">
+                                    <p class="text-right text-xl font-playfair font-bold text-gray-800 italic">With all my love, <br> <span class="text-rose-600">Suvir</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const canvas = document.getElementById('chai-canvas');
+        const ctx = canvas.getContext('2d');
+        let cw, ch;
+        
+        // Fluid Animation State
+        let pouring = true;
+        let fillProgress = 0; // 0 to 1
+        const maxFill = 0.82; // Optimal fill level for cutting chai glass
+        const fillSpeed = 0.0022; 
+        let transitionStarted = false;
+        
+        // Advanced Particle & Fluid Arrays
+        let streamDrops = [];
+        let splashes = [];
+        let ripples = [];
+        let steams = [];
+        let subBubbles = [];
+        let surfaceBubbles = [];
+        let time = 0;
+
+        // Cutting Chai Glass Dimensions (Cinematic Macro View)
+        const gTopW = 220;
+        const gBotW = 130;
+        const gHeight = 320;
+        const gBaseThick = 35; // Heavy solid glass bottom characteristic of cutting chai tumblers
+        let gX, gY, gBaseY;
+
+        function resizeCanvas() {
+            cw = canvas.width = window.innerWidth;
+            ch = canvas.height = window.innerHeight;
+            gX = cw / 2;
+            gY = ch / 2 + 140; // Bottom of liquid cavity
+            gBaseY = gY + gBaseThick; // Absolute bottom of heavy glass base
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // 1. High-speed elongated droplets and stream turbulence
+        class StreamDrop {
+            constructor() {
+                // Tightly clustered near pour origin with natural horizontal oscillation
+                this.x = gX + (Math.random() - 0.5) * 16 + Math.sin(time * 0.15) * 4; 
+                this.y = -50;
+                this.vy = 22 + Math.random() * 8; // High velocity fall
+                this.vx = (Math.random() - 0.5) * 0.8;
+                this.length = 40 + Math.random() * 80;
+                this.width = 1.5 + Math.random() * 3.5;
+                this.opacity = 0.5 + Math.random() * 0.4;
+                // Randomly assign lighter creamy highlights or richer amber tea streaks
+                this.color = Math.random() < 0.3 ? `rgba(255, 215, 150, ${this.opacity})` : `rgba(225, 140, 65, ${this.opacity})`;
+            }
+            update() {
+                this.vy += 0.8; // Gravity acceleration
+                this.y += this.vy;
+                this.x += this.vx;
+            }
+            draw(ctx) {
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(this.x - this.vx * 1.5, this.y - this.length);
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = this.width;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+            }
+        }
+
+        // 2. Realistic bouncing splash droplets
+        class Splash {
+            constructor(x, y) {
+                this.x = x + (Math.random() - 0.5) * 25;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 8;
+                this.vy = -3 - Math.random() * 7; // Upward burst
+                this.radius = 1 + Math.random() * 3;
+                this.gravity = 0.45;
+                this.opacity = 1;
+                this.color = Math.random() < 0.4 ? '#fcd89d' : '#e38e39'; // Froth vs Tea droplets
+            }
+            update() {
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.opacity -= 0.018;
+            }
+            draw(ctx) {
+                if(this.opacity <= 0) return;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.fill();
+                ctx.globalAlpha = 1; // reset
+            }
+        }
+
+        // 3. Shockwave ripples on the liquid surface
+        class Ripple {
+            constructor(x, y, maxR) {
+                this.x = x;
+                this.y = y;
+                this.r = 2;
+                this.maxR = maxR;
+                this.opacity = 0.7;
+                this.speed = 1.5 + Math.random() * 1.5;
+                this.width = 1 + Math.random() * 1.5;
+            }
+            update() {
+                this.r += this.speed;
+                this.opacity -= 0.025;
+            }
+            draw(ctx, ellipseRatio) {
+                if(this.opacity <= 0) return;
+                ctx.beginPath();
+                ctx.ellipse(this.x, this.y, this.r, this.r * ellipseRatio, 0, 0, Math.PI*2);
+                ctx.strokeStyle = `rgba(255, 210, 140, ${this.opacity})`;
+                ctx.lineWidth = this.width;
+                ctx.stroke();
+            }
+        }
+
+        // 4. Sub-surface micro-bubbles (jhag precursors) that plunge down and float back up
+        class SubBubble {
+            constructor(x, y, surfaceY) {
+                this.x = x + (Math.random() - 0.5) * 35;
+                this.y = surfaceY;
+                // Initial downward plunge from pour force
+                this.vy = 2 + Math.random() * 5;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.radius = 1 + Math.random() * 2.5;
+                this.buoyancy = 0.12 + Math.random() * 0.1;
+                this.drag = 0.92;
+                this.opacity = 0.2 + Math.random() * 0.5;
+                this.wobbleSpeed = 0.05 + Math.random() * 0.1;
+                this.seed = Math.random() * 100;
+            }
+            update(surfaceY) {
+                // Plunge slows down via drag, then buoyancy takes over to push it up
+                this.vy *= this.drag;
+                this.vy -= this.buoyancy * 0.4;
+                this.y += this.vy;
+                this.x += this.vx * 0.8 + Math.sin(time * this.wobbleSpeed + this.seed) * 0.4;
+                
+                // Keep within glass horizontal bounds approximately
+                const currentW = gBotW + (gTopW - gBotW) * ((gY - this.y) / gHeight);
+                const maxDist = currentW / 2 * 0.85;
+                if (Math.abs(this.x - gX) > maxDist) {
+                    this.x = gX + (this.x > gX ? maxDist : -maxDist);
+                }
+            }
+            draw(ctx) {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+                ctx.fillStyle = `rgba(255, 230, 180, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        // 5. Floating surface foam bubbles (Jhag)
+        class SurfaceBubble {
+            constructor(x, y, maxRadius) {
+                this.angle = Math.random() * Math.PI * 2;
+                this.dist = Math.pow(Math.random(), 0.5); // Density weighted towards outer rim
+                this.radius = 1.5 + Math.random() * 3.5;
+                this.opacity = 0.6 + Math.random() * 0.4;
+                this.life = 100 + Math.random() * 200;
+            }
+            update(currentSurfaceY, currentSurfaceW, ellipseRatio) {
+                this.life--;
+                // Slowly swirl
+                this.angle += 0.003;
+                this.x = gX + Math.cos(this.angle) * (currentSurfaceW/2 * 0.88 * this.dist);
+                this.y = currentSurfaceY + Math.sin(this.angle) * (currentSurfaceW/2 * ellipseRatio * 0.88 * this.dist);
+            }
+            draw(ctx) {
+                if (this.life <= 0) return;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+                ctx.fillStyle = `rgba(255, 222, 165, ${this.opacity * (this.life / 50)})`;
+                ctx.fill();
+                ctx.strokeStyle = `rgba(200, 110, 30, ${this.opacity * 0.5})`;
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+            }
+        }
+
+        // 6. Volumetric organic steam wisps
+        class SteamWisp {
+            constructor(x, y) {
+                this.x = x + (Math.random() - 0.5) * 50;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 1.2;
+                this.vy = -1.5 - Math.random() * 2.5;
+                this.radius = 20 + Math.random() * 30;
+                this.opacity = 0;
+                this.maxOpacity = 0.07 + Math.random() * 0.08; // Delicate realism
+                this.growth = 0.3 + Math.random() * 0.5;
+                this.swirlFreq = 0.02 + Math.random() * 0.03;
+                this.seed = Math.random() * 1000;
+            }
+            update() {
+                // Organic drift with gentle sine wave turbulence
+                this.x += this.vx + Math.sin(time * this.swirlFreq + this.seed) * 1.2;
+                this.y += this.vy;
+                this.radius += this.growth;
+                
+                // Smooth fade in and out
+                if (this.y < gY - gHeight - 120) {
+                    this.opacity -= 0.0025;
+                } else if (this.opacity < this.maxOpacity) {
+                    this.opacity += 0.004;
+                }
+            }
+            draw(ctx) {
+                if (this.opacity <= 0) return;
+                let grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
+                grad.addColorStop(0, `rgba(255, 240, 220, ${this.opacity})`);
+                grad.addColorStop(0.5, `rgba(255, 240, 220, ${this.opacity * 0.5})`);
+                grad.addColorStop(1, `rgba(255, 240, 220, 0)`);
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+                ctx.fill();
+            }
+        }
+
+        function drawScene() {
+            // 1. Cinematic Luxury Dark Environment
+            let bgGrad = ctx.createRadialGradient(cw/2, ch/2 - 50, 0, cw/2, ch/2 - 50, Math.max(cw, ch) * 0.8);
+            bgGrad.addColorStop(0, '#2d1a12'); // Rich deep roasted tea brown
+            bgGrad.addColorStop(0.6, '#0f0805'); // Moody rich vignette
+            bgGrad.addColorStop(1, '#050201'); // Near black
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, cw, ch);
+
+            // Table Surface Glow / Caustic Shadow under the heavy glass base
+            let tableGrad = ctx.createRadialGradient(gX, gBaseY, 10, gX, gBaseY, gTopW * 1.4);
+            tableGrad.addColorStop(0, 'rgba(210, 120, 50, 0.25)'); // Warm caustic light leak through tea
+            tableGrad.addColorStop(0.4, 'rgba(0, 0, 0, 0.6)');    // Contact shadow
+            tableGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.beginPath();
+            ctx.ellipse(gX, gBaseY, gTopW * 0.9, gTopW * 0.25, 0, 0, Math.PI*2);
+            ctx.fillStyle = tableGrad;
+            ctx.fill();
+
+            // Dynamic Fluid Surface Calculations
+            const currentSurfaceY = gY - (gHeight * fillProgress);
+            const currentSurfaceW = gBotW + (gTopW - gBotW) * fillProgress;
+            const surfaceEllipseRatio = 0.16; // Authentic 3D perspective tilt
+
+            // Pouring progression logic
+            if (pouring) {
+                fillProgress += fillSpeed;
+                if (fillProgress >= maxFill) {
+                    fillProgress = maxFill;
+                    pouring = false;
+                    setTimeout(startTransition, 1800); // Allow bubbles to settle and admire before card flip
+                }
+            }
+
+            // Continuous Particle Spawning
+            if (pouring) {
+                for(let i=0; i<5; i++) streamDrops.push(new StreamDrop());
+                if(fillProgress > 0.05 && Math.random() < 0.7) {
+                    subBubbles.push(new SubBubble(gX, currentSurfaceY, currentSurfaceY));
+                }
+            }
+            if (Math.random() < 0.35 + (fillProgress * 0.4)) {
+                steams.push(new SteamWisp(gX, currentSurfaceY));
+            }
+
+            // 2. Glass Back Rim (Viewed through or behind liquid)
+            ctx.beginPath();
+            ctx.ellipse(gX, gY - gHeight, gTopW/2, gTopW * surfaceEllipseRatio, 0, Math.PI, 0, false);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // 3. Main Liquid Cavity (Simulating Subsurface Scattering & Volume Depth)
+            if (fillProgress > 0.01) {
+                // Background tea gradient (rich depth)
+                let liquidGrad = ctx.createLinearGradient(0, gY - gHeight, 0, gY);
+                liquidGrad.addColorStop(0, '#fca85d');   // Bright creamy top translucency
+                liquidGrad.addColorStop(0.25, '#c76b22'); // Radiant golden amber
+                liquidGrad.addColorStop(0.7, '#75330a');  // Dense reddish brown body
+                liquidGrad.addColorStop(1, '#3b1503');   // Dark rich base
+
+                ctx.fillStyle = liquidGrad;
+                ctx.beginPath();
+                ctx.moveTo(gX + currentSurfaceW/2, currentSurfaceY);
+                ctx.lineTo(gX + gBotW/2, gY);
+                ctx.ellipse(gX, gY, gBotW/2, gBotW * surfaceEllipseRatio, 0, 0, Math.PI, false);
+                ctx.lineTo(gX - currentSurfaceW/2, currentSurfaceY);
+                ctx.ellipse(gX, currentSurfaceY, currentSurfaceW/2, currentSurfaceW * surfaceEllipseRatio, 0, Math.PI, 0, false);
+                ctx.closePath();
+                ctx.fill();
+
+                // 4. Update & Draw Sub-surface Bubbles (inside liquid volume)
+                for (let i = subBubbles.length - 1; i >= 0; i--) {
+                    let b = subBubbles[i];
+                    b.update(currentSurfaceY);
+                    b.draw(ctx);
+                    // When reaching surface, convert to surface jhag froth bubble
+                    if (b.y <= currentSurfaceY) {
+                        subBubbles.splice(i, 1);
+                        if (surfaceBubbles.length < 150) {
+                            surfaceBubbles.push(new SurfaceBubble(b.x, currentSurfaceY, currentSurfaceW/2));
+                        }
+                    }
+                }
+
+                // 5. Liquid Top Surface & Froth (Jhag) Layer
+                // Surface undulation / wave wobble from pouring impact
+                let wobbleY = pouring ? Math.sin(time * 0.3) * 2 : 0;
+                let wobbleRatio = surfaceEllipseRatio + (pouring ? Math.cos(time * 0.25) * 0.008 : 0);
+
+                let surfaceGrad = ctx.createRadialGradient(gX, currentSurfaceY + wobbleY, 0, gX, currentSurfaceY + wobbleY, currentSurfaceW/2);
+                surfaceGrad.addColorStop(0, '#fcd29a'); // Frothy aerated impact center
+                surfaceGrad.addColorStop(0.5, '#db8335'); // Golden rich tea
+                surfaceGrad.addColorStop(0.9, '#a65418'); // Deep amber outer rim
+                surfaceGrad.addColorStop(1, '#693007');   // Meniscus contact line
+
+                ctx.beginPath();
+                ctx.ellipse(gX, currentSurfaceY + wobbleY, currentSurfaceW/2, currentSurfaceW * wobbleRatio, 0, 0, Math.PI*2);
+                ctx.fillStyle = surfaceGrad;
+                ctx.fill();
+
+                // Froth ring highlight around inner glass meniscus
+                ctx.beginPath();
+                ctx.ellipse(gX, currentSurfaceY + wobbleY, currentSurfaceW/2 * 0.96, currentSurfaceW * wobbleRatio * 0.96, 0, 0, Math.PI*2);
+                ctx.strokeStyle = 'rgba(255, 225, 170, 0.45)';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                // Update & Draw Floating Surface Froth Bubbles
+                for (let i = surfaceBubbles.length - 1; i >= 0; i--) {
+                    surfaceBubbles[i].update(currentSurfaceY + wobbleY, currentSurfaceW, wobbleRatio);
+                    surfaceBubbles[i].draw(ctx);
+                    if (surfaceBubbles[i].life <= 0) surfaceBubbles.splice(i, 1);
+                }
+            }
+
+            // 6. Update & Draw Surface Ripples
+            for (let i = ripples.length - 1; i >= 0; i--) {
+                ripples[i].update();
+                ripples[i].draw(ctx, surfaceEllipseRatio);
+                if (ripples[i].opacity <= 0) ripples.splice(i, 1);
+            }
+
+            // 7. Dynamic Main Stream Core (with Plateau-Rayleigh pinch and twist simulation)
+            if (pouring) {
+                // Pulsating width and gentle horizontal wave twist
+                let baseW = 18 * (1 - fillProgress * 0.3); 
+                let streamW = baseW + Math.sin(time * 0.4) * 2;
+                let streamStartX = gX + Math.sin(time * 0.15) * 4;
+                let streamMidX = gX + Math.sin(time * 0.15 - 1) * 3;
+                
+                ctx.beginPath();
+                ctx.moveTo(streamStartX - streamW/2, -50);
+                // Bezier curve to simulate fluid ribbon twisting
+                ctx.quadraticCurveTo(streamMidX - streamW/3, currentSurfaceY/2, streamStartX - streamW/4, currentSurfaceY);
+                ctx.lineTo(streamStartX + streamW/4, currentSurfaceY);
+                ctx.quadraticCurveTo(streamMidX + streamW/3, currentSurfaceY/2, streamStartX + streamW/2, -50);
+                
+                let coreGrad = ctx.createLinearGradient(streamStartX - streamW/2, 0, streamStartX + streamW/2, 0);
+                coreGrad.addColorStop(0, 'rgba(185, 75, 15, 0.85)');
+                coreGrad.addColorStop(0.3, 'rgba(245, 155, 70, 0.95)');
+                coreGrad.addColorStop(0.6, 'rgba(255, 225, 160, 1)'); // Glinting specular sheen on liquid stream
+                coreGrad.addColorStop(0.85, 'rgba(230, 135, 50, 0.95)');
+                coreGrad.addColorStop(1, 'rgba(170, 65, 10, 0.85)');
+                
+                ctx.fillStyle = coreGrad;
+                ctx.fill();
+            }
+
+            // 8. Update & Draw Stream Drops (Streaks & Droplets)
+            for (let i = streamDrops.length - 1; i >= 0; i--) {
+                let p = streamDrops[i];
+                p.update();
+                if (p.y > currentSurfaceY && pouring) {
+                    streamDrops.splice(i, 1);
+                    // Generate shockwave ripples
+                    if (Math.random() < 0.2) {
+                        ripples.push(new Ripple(p.x, currentSurfaceY, currentSurfaceW/2 * (0.2 + Math.random()*0.4)));
+                    }
+                    // Generate dynamic splashes
+                    if (fillProgress < maxFill - 0.03) { 
+                        for(let j=0; j<2; j++) splashes.push(new Splash(p.x, currentSurfaceY));
+                    }
+                } else if (p.y > ch + 100) {
+                    streamDrops.splice(i, 1); // Failsafe cleanup
+                } else {
+                    p.draw(ctx);
+                }
+            }
+
+            // 9. Update & Draw Splashes
+            for (let i = splashes.length - 1; i >= 0; i--) {
+                splashes[i].update();
+                splashes[i].draw(ctx);
+                if (splashes[i].opacity <= 0 || splashes[i].y > currentSurfaceY + 15) splashes.splice(i, 1);
+            }
+
+            // 10. Hyperrealistic Solid Heavy Glass Base (Bottom characteristic of Cutting Chai tumblers)
+            // Outer bottom contour
+            ctx.beginPath();
+            ctx.moveTo(gX - gBotW/2, gY);
+            ctx.lineTo(gX - gBotW/2 + 4, gBaseY);
+            ctx.ellipse(gX, gBaseY, gBotW/2 - 4, gBotW * surfaceEllipseRatio * 0.9, 0, 0, Math.PI, false);
+            ctx.lineTo(gX + gBotW/2, gY);
+            ctx.ellipse(gX, gY, gBotW/2, gBotW * surfaceEllipseRatio, 0, Math.PI, 0, false);
+            ctx.closePath();
+            
+            let baseGlassGrad = ctx.createLinearGradient(gX - gBotW/2, 0, gX + gBotW/2, 0);
+            baseGlassGrad.addColorStop(0, 'rgba(255, 255, 255, 0.4)');
+            baseGlassGrad.addColorStop(0.2, 'rgba(255, 255, 255, 0.08)');
+            baseGlassGrad.addColorStop(0.5, 'rgba(220, 140, 70, 0.15)'); // Internal tea caustic refraction
+            baseGlassGrad.addColorStop(0.8, 'rgba(255, 255, 255, 0.08)');
+            baseGlassGrad.addColorStop(1, 'rgba(255, 255, 255, 0.35)');
+            ctx.fillStyle = baseGlassGrad;
+            ctx.fill();
+
+            // Internal heavy glass cavity reflection curve
+            ctx.beginPath();
+            ctx.ellipse(gX, gBaseY - 8, gBotW/2 - 10, gBotW * surfaceEllipseRatio * 0.7, 0, 0, Math.PI*2);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // 11. Glass Front Reflections & 3D Cutting Facets (Vertical Ridges)
+            // Left prominent outer rim reflection
+            ctx.beginPath();
+            ctx.moveTo(gX - gTopW/2, gY - gHeight);
+            ctx.lineTo(gX - gBotW/2, gY);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+            ctx.stroke();
+
+            // Right spectacular curved key-light reflection
+            ctx.beginPath();
+            ctx.moveTo(gX + gTopW/2 * 0.92, gY - gHeight + 25);
+            ctx.lineTo(gX + gBotW/2 * 0.92, gY - 15);
+            ctx.lineWidth = 7;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+            ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
+            ctx.shadowBlur = 12;
+            ctx.stroke();
+            ctx.shadowBlur = 0; // Reset shadow
+
+            // 3D Cutting Chai Tumbler Facets (Vertical Ridges with highlight + shadow pairs for genuine refraction)
+            for(let i=1; i<6; i++) {
+                let pxBot = gX - gBotW/2 + (gBotW/6) * i;
+                let pxTop = gX - gTopW/2 + (gTopW/6) * i;
+                
+                // Ridge highlight
+                ctx.beginPath();
+                ctx.moveTo(pxTop, gY - gHeight + 12);
+                ctx.lineTo(pxBot, gY - 4);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                // Ridge adjacent shadow (creating authentic refractive bevel depth)
+                ctx.beginPath();
+                ctx.moveTo(pxTop + 2, gY - gHeight + 12);
+                ctx.lineTo(pxBot + 2, gY - 4);
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.15)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            }
+
+            // 12. Glass Front Top Rim & Lip
+            ctx.beginPath();
+            ctx.ellipse(gX, gY - gHeight, gTopW/2, gTopW * surfaceEllipseRatio, 0, 0, Math.PI, false);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+            // Inner glass lip highlight
+            ctx.beginPath();
+            ctx.ellipse(gX, gY - gHeight + 3, gTopW/2 - 3, gTopW * surfaceEllipseRatio - 1.5, 0, 0, Math.PI, false);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            // 13. Update & Draw Floating Steam Wisps (Top layer over everything)
+            for (let i = steams.length - 1; i >= 0; i--) {
+                steams[i].update();
+                steams[i].draw(ctx);
+                if (steams[i].opacity <= 0 && steams[i].y < ch/2) steams.splice(i, 1);
+            }
+
+            time++;
+            requestAnimationFrame(drawScene);
+        }
+
+        // Initialize Animation
+        drawScene();
+
+        const introScreen = document.getElementById('intro-screen');
+        const mainContent = document.getElementById('main-content');
+
+        function triggerConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#f43f5e', '#ec4899', '#8b5cf6', '#3b82f6', '#10b981', '#f59e0b', '#eab308'];
+            for (let i = 0; i < 120; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                const duration = 2.5 + Math.random() * 3;
+                confetti.style.animationDuration = duration + 's';
+                confetti.style.animationDelay = Math.random() * 1.5 + 's';
+                
+                container.appendChild(confetti);
+                setTimeout(() => confetti.remove(), (duration + 1.5) * 1000);
+            }
+        }
+
+        function startTransition() {
+            if (transitionStarted) return;
+            transitionStarted = true;
+            
+            introScreen.style.opacity = '0';
+            
+            setTimeout(() => {
+                introScreen.style.display = 'none';
+                mainContent.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    mainContent.style.opacity = '1';
+                    triggerConfetti();
+                }, 50);
+            }, 1000); // Wait for fade out
+        }
+
+        // Allow user to click anywhere to skip the pouring entirely
+        introScreen.addEventListener('click', () => {
+            if (!transitionStarted) {
+                pouring = false;
+                fillProgress = maxFill; // Instantly fill visually
+                startTransition();
+            }
+        });
+
+    </script>
+</body>
+</html>
